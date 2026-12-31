@@ -15,10 +15,7 @@
     "activeTab"
   ],
   "host_permissions": [
-    "<all_urls>"
+    "https://pg1x.link/*"
   ],
-  "background": {
-    "service_worker": "background.js"
-  },
   "default_locale": "en"
 }

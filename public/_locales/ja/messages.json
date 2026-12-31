@@ -15,7 +15,7 @@
     "message": "リンクタグ"
   },
   "lili": {
-    "message": "&lt;li&gt;&lt;/li&gt;ではさむ"
+    "message": "<li></li>ではさむ"
   },
   "wiki": {
     "message": "Wiki記法"

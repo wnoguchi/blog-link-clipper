@@ -27,3 +27,7 @@ Thumbs.db
 # Archive
 *.zip
 
+
+# Node
+node_modules/
+dist/
