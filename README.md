@@ -55,7 +55,7 @@ npm run watch     # rebuild on change (no type check)
 
 ### Release
 
-GitHub Actions tests and builds pull requests to `develop` and `master`, and every push to `master`. To publish, bump `version` in `public/manifest.json`, merge, then download the `blog-link-clipper-<version>` artifact from the workflow run and upload the zip to the Chrome Web Store.
+GitHub Actions tests and builds pull requests to `develop` and `main`, and every push to `main`. To publish, bump `version` in `public/manifest.json`, merge, then download the `blog-link-clipper-<version>` artifact from the workflow run and upload the zip to the Chrome Web Store.
 
 Without a local Node.js, use Docker. The named volume keeps Linux binaries out of your working tree.
 
