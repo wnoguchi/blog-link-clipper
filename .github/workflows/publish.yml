@@ -1,0 +1,78 @@
+name: Publish
+
+# Run by hand from the Actions tab, with the main branch selected.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require the main branch
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::Select the main branch in 'Run workflow'. Got ${GITHUB_REF}."
+          exit 1
+
+  build:
+    needs: guard
+    uses: ./.github/workflows/build.yml
+
+  # Separate from the build so that npm packages never run with access to the store.
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      WORKLOAD_IDENTITY_PROVIDER: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+      SERVICE_ACCOUNT: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      PUBLISHER_ID: ${{ vars.CWS_PUBLISHER_ID }}
+      EXTENSION_ID: ${{ vars.CWS_EXTENSION_ID }}
+      VERSION: ${{ needs.build.outputs.version }}
+    steps:
+      - name: Check the repository variables
+        shell: bash
+        run: |
+          missing=0
+          for pair in GCP_WORKLOAD_IDENTITY_PROVIDER:WORKLOAD_IDENTITY_PROVIDER GCP_SERVICE_ACCOUNT:SERVICE_ACCOUNT CWS_PUBLISHER_ID:PUBLISHER_ID CWS_EXTENSION_ID:EXTENSION_ID; do
+            env_name=${pair#*:}
+            if [[ -z ${!env_name} ]]; then
+              echo "::error::Repository variable ${pair%:*} is not set. See the Release section in README.md."
+              missing=1
+            fi
+          done
+          exit "$missing"
+
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: blog-link-clipper-${{ env.VERSION }}
+          path: dist/
+
+      # manifest.json has to be at the root of the zip.
+      - run: cd dist && zip -r ../extension.zip .
+
+      - uses: google-github-actions/auth@v3
+        id: auth
+        with:
+          workload_identity_provider: ${{ env.WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ env.SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/chromewebstore
+          create_credentials_file: false
+
+      - name: Upload and submit for review
+        shell: bash
+        env:
+          ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: scripts/publish-webstore.sh extension.zip "$VERSION"
