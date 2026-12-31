@@ -1,44 +1,42 @@
-<!DOCTYPE HTML>
-<html lang="ja-JP">
+<!doctype html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="author" content="Wataru Noguchi <wnoguchi@pg1x.com>" />
-  <link rel="stylesheet" href="css/style.css" type="text/css" media="screen" charset="utf-8" />
-  <script type="text/javascript" src="js/jquery-1.6.1.min.js"></script>
-  <script type="text/javascript" src="js/popup.js"></script>
-  <script type="text/javascript" src="js/i18n.js"></script>
+  <title>BlogLinkClipper</title>
+  <script type="module" src="./main.ts"></script>
 </head>
 <body>
   <form>
     <div>
       <p>
-        <strong><span id="generic"></span></strong>
-        <input type="radio" name="format" id="simpleFormat" class="formatChanger" value="simple" checked="checked" /><label for="simpleFormat"><span id="simple"></span></label>
-        <input type="radio" name="format" id="blogFormat" class="formatChanger" value="blog" /><label for="blogFormat"><span id="link_tag"></label>
+        <strong><span data-i18n="generic"></span></strong>
+        <input type="radio" name="format" id="simpleFormat" class="formatChanger" value="simple" checked="checked" /><label for="simpleFormat"><span data-i18n="simple"></span></label>
+        <input type="radio" name="format" id="blogFormat" class="formatChanger" value="blog" /><label for="blogFormat"><span data-i18n="link_tag"></span></label>
         (<input type="checkbox" id="targetBlankCheckBox" class="formatChanger" checked="checked" /><label for="targetBlankCheckBox">target="_blank"</label>
-        <input type="checkbox" id="clipWithListTagCheckBox" class="formatChanger" /><label for="clipWithListTagCheckBox"><span id="lili"></span></label>)
+        <input type="checkbox" id="clipWithListTagCheckBox" class="formatChanger" /><label for="clipWithListTagCheckBox"><span data-i18n="lili"></span></label>)
       </p>
       <p>
-        <strong><span id="wiki"></span></strong>
-        <input type="radio" name="format" id="markdownFormat" class="formatChanger" value="markdown" /><label for="markdownFormat"><span id="markdown"></span></label>
-        <input type="radio" name="format" id="redmineFormat" class="formatChanger" value="redmine" /><label for="redmineFormat"><span id="redmine"></span></label>
-				<input type="radio" name="format" id="mediaFormat" class="formatChanger" value="media" /><label for="mediaFormat"><span id="mediawiki"></span></label>
-        <input type="radio" name="format" id="jiraFormat" class="formatChanger" value="jira" /><label for="jiraFormat"><span id="jira"></span></label>
-        <input type="radio" name="format" id="restFormat" class="formatChanger" value="rest" /><label for="restFormat"><span id="rest"></span></label>
-        <input type="radio" name="format" id="pukiFormat" class="formatChanger" value="puki" /><label for="pukiFormat"><span id="pukiwiki"></span></label>
-        <input type="radio" name="format" id="dokuwikiFormat" class="formatChanger" value="dokuwiki" /><label for="dokuwikiFormat"><span id="dokuwiki"></span></label>
-        <input type="radio" name="format" id="hatenaFormat" class="formatChanger" value="hatena" /><label for="hatenaFormat"><span id="hatena"></span></label>
+        <strong><span data-i18n="wiki"></span></strong>
+        <input type="radio" name="format" id="markdownFormat" class="formatChanger" value="markdown" /><label for="markdownFormat"><span data-i18n="markdown"></span></label>
+        <input type="radio" name="format" id="redmineFormat" class="formatChanger" value="redmine" /><label for="redmineFormat"><span data-i18n="redmine"></span></label>
+        <input type="radio" name="format" id="mediaFormat" class="formatChanger" value="media" /><label for="mediaFormat"><span data-i18n="mediawiki"></span></label>
+        <input type="radio" name="format" id="jiraFormat" class="formatChanger" value="jira" /><label for="jiraFormat"><span data-i18n="jira"></span></label>
+        <input type="radio" name="format" id="restFormat" class="formatChanger" value="rest" /><label for="restFormat"><span data-i18n="rest"></span></label>
+        <input type="radio" name="format" id="pukiFormat" class="formatChanger" value="puki" /><label for="pukiFormat"><span data-i18n="pukiwiki"></span></label>
+        <input type="radio" name="format" id="dokuwikiFormat" class="formatChanger" value="dokuwiki" /><label for="dokuwikiFormat"><span data-i18n="dokuwiki"></span></label>
+        <input type="radio" name="format" id="hatenaFormat" class="formatChanger" value="hatena" /><label for="hatenaFormat"><span data-i18n="hatena"></span></label>
       </p>
       <p>
-        <input type="checkbox" id="noNewlineCheckBox" class="formatChanger" /><label for="noNewlineCheckBox"><span id="not_insert_newline"></span></label>
-        <input type="checkbox" id="shorten" class="formatChanger" /><label for="shorten"><span id="url_shorten"></span></label>
+        <input type="checkbox" id="noNewlineCheckBox" class="formatChanger" /><label for="noNewlineCheckBox"><span data-i18n="not_insert_newline"></span></label>
+        <input type="checkbox" id="shorten" class="formatChanger" /><label for="shorten"><span data-i18n="url_shorten"></span></label>
       </p>
 
       <!-- フォーマットされた文字列を表示するエリア -->
       <textarea id="text"></textarea>
 
       <!-- コピーボタン -->
-      <input id="copyButton" type="button" value="" />
+      <input id="copyButton" type="button" value="" data-i18n="copy_button" />
 
       <!-- メッセージ領域 -->
       <span id="notice"></span>

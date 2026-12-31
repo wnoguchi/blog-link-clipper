@@ -15,7 +15,7 @@
     "message": "Link tag"
   },
   "lili": {
-    "message": "clip with &lt;li&gt;&lt;/li&gt;"
+    "message": "clip with <li></li>"
   },
   "wiki": {
     "message": "Wiki"
