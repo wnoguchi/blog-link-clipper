@@ -1,6 +1,15 @@
 CHANGELOG
 ============
 
+0.13.0 (2026-12-31)
+---------------------------------------------------------------------
+
+1. Rewrite in TypeScript, built with Vite. Remove jQuery and the empty background service worker.
+2. Narrow host permission from all URLs to https://pg1x.link/*.
+3. Copy on open as soon as the text is ready (was a fixed 1 second delay).
+4. Shorten URLs asynchronously and show errors in the popup.
+5. Redesign the popup, with dark mode support.
+
 0.11.0 (2019-12-31)
 ---------------------------------------------------------------------
 
