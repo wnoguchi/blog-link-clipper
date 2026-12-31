@@ -1,7 +1,7 @@
 CHANGELOG
 ============
 
-Unreleased
+0.13.0 (2026-12-31)
 ---------------------------------------------------------------------
 
 1. Rewrite in TypeScript, built with Vite. Remove jQuery and the empty background service worker.
