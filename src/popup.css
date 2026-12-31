@@ -1,20 +1,243 @@
 @charset 'utf-8';
 
-body {
-  font-size: 12px;
-  font-family:'ヒラギノ角ゴ Pro W3','Hiragino Kaku Gothic Pro','メイリオ',Meiryo,'ＭＳ Ｐゴシック',sans-serif;
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --surface: #f5f6f8;
+  --border: #dfe2e7;
+  --track: #8b93a1;
+  --text: #1d2129;
+  --muted: #626977;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --on-accent: #ffffff;
+  --success: #15803d;
+  --error: #c81e1e;
 }
 
-#notice {
-  font-weight: bold;
-  color: #f00;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1d21;
+    --surface: #26282e;
+    --border: #3a3d46;
+    --track: #5a5f6b;
+    --text: #e8eaee;
+    --muted: #9aa1ae;
+    --accent: #6d9bff;
+    --accent-hover: #8ab0ff;
+    --on-accent: #10131a;
+    --success: #5fd08a;
+    --error: #ff8a80;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 420px;
+  margin: 0;
+  padding: 14px 16px 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: 12px/1.4 system-ui, -apple-system, 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+header img {
+  border-radius: 5px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: 4px;
+  padding: 0;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.chips,
+.switches {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.chips {
+  gap: 6px;
+}
+
+.switches {
+  gap: 6px 16px;
+}
+
+.sub {
+  margin-top: 8px;
+}
+
+/* Radios stay focusable for keyboard use; the label is drawn as the chip. */
+.chip {
+  position: relative;
+}
+
+.chip input {
+  position: absolute;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chip label {
+  display: block;
+  padding: 4px 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  cursor: pointer;
+  user-select: none;
+}
+
+.chip label:hover {
+  border-color: var(--accent);
+}
+
+.chip input:checked + label {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.chip input:focus-visible + label,
+.switch input:focus-visible,
+#copyButton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.switch input {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 28px;
+  height: 16px;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--track);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.switch input::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 30%);
+  transition: transform 0.15s;
+}
+
+.switch input:checked {
+  background: var(--accent);
+}
+
+.switch input:checked::after {
+  transform: translateX(12px);
+}
+
+.switch label {
+  cursor: pointer;
+  user-select: none;
+}
+
+.switch input:disabled,
+.switch input:disabled + label {
+  opacity: 0.45;
+  cursor: default;
 }
 
 #text {
-  width: 500px;
-  height: 100px;
+  display: block;
+  width: 100%;
+  height: 96px;
+  margin: 12px 0 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: inherit;
+  font: 12px/1.5 ui-monospace, Menlo, Consolas, monospace;
+  resize: vertical;
 }
 
-input#copyButton {
-  font-size: 1em;
+#text:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+#copyButton {
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#copyButton:hover {
+  background: var(--accent-hover);
+}
+
+#copyButton:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Keeps its height when empty so the popup does not jump. */
+#notice {
+  display: block;
+  min-height: 17px;
+  max-height: 51px;
+  margin-top: 6px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  color: var(--success);
+  font-weight: 600;
+  text-align: center;
+}
+
+#notice[data-kind='error'] {
+  color: var(--error);
 }
