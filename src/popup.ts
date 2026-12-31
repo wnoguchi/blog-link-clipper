@@ -31,9 +31,10 @@ export async function initPopup(): Promise<void> {
   const radios = [...document.querySelectorAll<HTMLInputElement>('input[name="format"]')];
 
   let noticeTimer: ReturnType<typeof setTimeout> | undefined;
-  function showNotice(message: string): void {
+  function showNotice(message: string, kind: 'success' | 'error'): void {
     clearTimeout(noticeTimer);
     notice.textContent = message;
+    notice.dataset.kind = kind;
     if (message) {
       noticeTimer = setTimeout(() => (notice.textContent = ''), NOTICE_DURATION_MS);
     }
@@ -95,11 +96,11 @@ export async function initPopup(): Promise<void> {
     textarea.value = formatLink(format, { title, url }, options);
     copyButton.disabled = false;
     shortenFailed = error !== '';
-    showNotice(error);
+    showNotice(error, 'error');
   }
 
   function showCopied(): void {
-    showNotice(chrome.i18n.getMessage('success_message'));
+    showNotice(chrome.i18n.getMessage('success_message'), 'success');
   }
 
   async function copy(): Promise<void> {

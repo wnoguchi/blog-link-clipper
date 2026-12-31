@@ -28,6 +28,7 @@ describe('popup', () => {
     await initPopup();
     expect(writeText).toHaveBeenCalledExactlyOnceWith('Title\nhttps://example.com/\n');
     expect($('notice').textContent).toBe('success_message');
+    expect($('notice').dataset.kind).toBe('success');
     expect($('targetBlankCheckBox').disabled).toBe(true);
     expect($('copyButton').value).toBe('copy_button');
   });
@@ -97,6 +98,7 @@ describe('popup', () => {
     await initPopup();
     expect(text()).toBe('[Title](https://example.com/)\n');
     expect($('notice').textContent).toBe('{"error":"denied"}');
+    expect($('notice').dataset.kind).toBe('error');
     expect(writeText).toHaveBeenCalledExactlyOnceWith('[Title](https://example.com/)\n');
   });
 
